@@ -46,14 +46,29 @@ impl Shell {
             "complete" => self.complete_command(true),
             "uncomplete" => self.complete_command(false),
             "delete" | "remove" => self.remove_command(),
-            "view" | "list" => self.view_command(),
+            "view" | "list" | "ls" => self.view_command(),
             "exit" | "quit" => self.end(),
             _ => println!("Unknown input"),
         }
     }
 
     fn view_help() {
-        println!("todo!: unimplemented");
+        println!(
+            "
+    Yet another CLI todo list (in rust!)
+
+    Usage: [command]
+
+    Commands:
+
+    help: views the help command
+    add: adds a new todo list item (aliases: new)
+    complete: completes a todo list item
+    uncomplete: uncompletes a todo list item
+    delete: deletes a todo list item (aliases: remove)
+    view: views the todo list (aliases: list, ls)
+    exit: exits the todo list shell (aliases: quit)"
+        );
     }
 
     fn read_line(&mut self, prompt: &str) -> Option<String> {
